@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Secret Mode</string>
+    <string name="subtype">English, Russian</string>
+    <string name="intro">Letters move after every tap, so finger positions reveal nothing. The app has no internet access.</string>
+    <string name="enable">1. Enable the keyboard</string>
+    <string name="choose">2. Choose it as current</string>
+    <string name="settings">Settings</string>
+    <string name="auto">Turn on by itself in password fields</string>
+    <string name="modes">Letters in Secret Mode</string>
+    <string name="mode_shift">Alphabet from a random letter, new after every tap (easier to find)</string>
+    <string name="mode_full">Full shuffle after every tap</string>
+    <string name="mode_once">Full shuffle once per field (weaker)</string>
+    <string name="decoy">Decoy key flashes</string>
+    <string name="apps">Apps where Secret Mode is always on</string>
+    <string name="apps_none">None yet. Hold the lock key inside an app to add it.</string>
+    <string name="apps_clear">Clear the list</string>
+    <string name="app_added">Secret Mode is now always on in this app</string>
+    <string name="app_removed">This app was removed from the list</string>
+    <string name="try_it">Try it. Do not type real passwords or seed phrases.</string>
+    <string name="note">Plain field</string>
+    <string name="password">Password</string>
+    <string name="pin">PIN</string>
+    <string name="limits">Does not protect from: a camera that also sees the screen, malware on the phone, screenshots of the app you type into.</string>
+    <string name="kb">Secret Mode keyboard</string>
+    <string name="seed_help">Seed phrase: in Secret Mode tap EN until it says SEED. Type the first 4 letters of each word, the rest is added. For a 3-letter word tap ␣ after it.</string>
+</resources>

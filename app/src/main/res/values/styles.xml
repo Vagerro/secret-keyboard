@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><style name="App" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:colorAccent">#1E7A4A</item><item name="android:windowLightStatusBar">true</item><item name="android:textColorSecondary">#444444</item></style></resources>

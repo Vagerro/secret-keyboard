@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Secret Mode</string>
+    <string name="subtype">Английский, русский</string>
+    <string name="intro">Буквы меняют места после каждого нажатия, поэтому движение пальцев ничего не выдаёт. У приложения нет доступа в интернет.</string>
+    <string name="enable">1. Включить клавиатуру</string>
+    <string name="choose">2. Выбрать её текущей</string>
+    <string name="settings">Настройки</string>
+    <string name="auto">Включать самому в полях пароля</string>
+    <string name="modes">Буквы в Secret Mode</string>
+    <string name="mode_shift">По алфавиту со случайной буквы, заново после каждого нажатия (легче искать)</string>
+    <string name="mode_full">Полный беспорядок, заново после каждого нажатия</string>
+    <string name="mode_once">Полный беспорядок один раз на поле (слабее)</string>
+    <string name="decoy">Ложные подсветки клавиш</string>
+    <string name="apps">Приложения, где Secret Mode включён всегда</string>
+    <string name="apps_none">Пока нет. Чтобы добавить приложение, удержите в нём клавишу с замком.</string>
+    <string name="apps_clear">Очистить список</string>
+    <string name="app_added">Теперь в этом приложении Secret Mode включён всегда</string>
+    <string name="app_removed">Приложение убрано из списка</string>
+    <string name="try_it">Проверка. Не вводите настоящие пароли и seed-фразы.</string>
+    <string name="note">Обычное поле</string>
+    <string name="password">Пароль</string>
+    <string name="pin">PIN-код</string>
+    <string name="limits">Не защищает от камеры, которая видит и экран, от вирусов на телефоне и от скриншотов самого приложения, в которое вы печатаете.</string>
+    <string name="kb">Клавиатура Secret Mode</string>
+    <string name="seed_help">Seed-фраза: в Secret Mode нажимайте EN, пока не появится SEED. Вводите первые 4 буквы каждого слова, остальное допишется. После слова из 3 букв нажмите ␣.</string>
+</resources>
