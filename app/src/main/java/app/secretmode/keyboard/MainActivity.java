@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -23,19 +24,22 @@ import app.secretmode.keyboard.core.Scrambler;
 
 public final class MainActivity extends Activity {
     private Prefs prefs;
+    private ScrollView root;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         setContentView(R.layout.main);
         prefs = new Prefs(this);
-        View root = findViewById(R.id.root);
+        root = findViewById(R.id.root);
+        root.addOnLayoutChangeListener((v, l, t, rt, b, ol, ot, or, ob) -> {
+            if (rt - l != or - ol || b - t != ob - ot) v.post(this::showFocusedField);
+        });
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener((v, in) -> {
                 Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
                 v.setPadding(b.left, b.top, b.right, b.bottom);
-                View f = getCurrentFocus(); // keep the active field visible, e.g. after rotation
-                if (f != null) v.post(() -> f.requestRectangleOnScreen(new Rect(0, 0, f.getWidth(), f.getHeight())));
+                v.post(this::showFocusedField);
                 return in;
             });
         }
@@ -60,6 +64,18 @@ public final class MainActivity extends Activity {
             prefs.apps(Collections.<String>emptySet());
             showApps();
         });
+    }
+
+    /** Keeps the active field between the status bar and the keyboard, for example after rotation. */
+    private void showFocusedField() {
+        View f = root.findFocus();
+        if (f == null || f == root) return;
+        Rect r = new Rect(0, 0, f.getWidth(), f.getHeight());
+        root.offsetDescendantRectToMyCoords(f, r);
+        int top = root.getScrollY() + root.getPaddingTop();
+        int bottom = root.getScrollY() + root.getHeight() - root.getPaddingBottom();
+        if (r.top < top) root.scrollBy(0, r.top - top);
+        else if (r.bottom > bottom) root.scrollBy(0, Math.min(r.bottom - bottom, r.top - top));
     }
 
     @Override

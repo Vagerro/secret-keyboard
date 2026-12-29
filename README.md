@@ -6,6 +6,11 @@ In Secret Mode the letters move after every tap. Someone who sees only your fing
 
 **Status: early test version.** It has not had an independent security review.
 
+## Download
+**[Get the APK from Releases](https://github.com/Vagerro/secret-keyboard/releases)** (Android 8.0 or later).
+
+Open the file on your phone, then open Secret Mode and tap buttons 1 and 2. Please don't use it for real seed phrases or important passwords yet.
+
 ## Controls
 | Action | Result |
 |---|---|
