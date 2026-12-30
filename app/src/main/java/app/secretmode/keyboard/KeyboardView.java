@@ -1,6 +1,7 @@
 package app.secretmode.keyboard;
 
 import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
@@ -11,6 +12,8 @@ import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.WindowMetrics;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -47,7 +50,7 @@ final class KeyboardView extends View {
     private Layer layer = Layer.EN;
     private boolean secret, decoyOn;
     private int shift; // 0 off, 1 next letter, 2 caps lock
-    private int navInset;
+    private int navInset, reportedInset;
     private int seedCount;
     private boolean rejected;
 
@@ -57,6 +60,7 @@ final class KeyboardView extends View {
     private boolean repeated; // delete already fired while held
 
     private final Runnable longPress = this::handleLongPress;
+    private final Runnable updateNavInset = this::updateNavInset;
     private final Runnable clearRejected = () -> { rejected = false; invalidate(); };
     private final Runnable clearDecoys = () -> { decoys.clear(); invalidate(); };
 
@@ -79,6 +83,7 @@ final class KeyboardView extends View {
         // Ignore taps that arrive through another app's overlay window.
         setFilterTouchesWhenObscured(secret);
         if (moved || keys.isEmpty()) rebuild();
+        post(updateNavInset);
         invalidate();
     }
 
@@ -118,19 +123,53 @@ final class KeyboardView extends View {
     protected void onSizeChanged(int w, int h, int oldW, int oldH) {
         cancelTouch();
         rebuild();
+        invalidate();
     }
 
     /** From Android 15 the keyboard window can extend under the navigation bar. */
     @Override
     public WindowInsets onApplyWindowInsets(WindowInsets insets) {
         if (Build.VERSION.SDK_INT >= 30) {
-            int b = insets.getInsets(WindowInsets.Type.navigationBars()).bottom;
-            if (b != navInset) {
-                navInset = b;
-                requestLayout();
-            }
+            reportedInset = insets.getInsets(WindowInsets.Type.navigationBars()).bottom;
+            updateNavInset();
         }
         return super.onApplyWindowInsets(insets);
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        requestApplyInsets();
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        post(updateNavInset);
+    }
+
+    /** Some phones do not report the inset to the keyboard, so the overlap is also measured. */
+    private void updateNavInset() {
+        if (Build.VERSION.SDK_INT < 30 || !isAttachedToWindow()) return;
+        int inset = Math.max(reportedInset, measuredOverlap());
+        if (inset != navInset) {
+            navInset = inset;
+            requestLayout();
+        }
+    }
+
+    @TargetApi(30)
+    private int measuredOverlap() {
+        WindowManager wm = getContext().getSystemService(WindowManager.class);
+        if (wm == null || getHeight() == 0) return 0;
+        WindowMetrics screen = wm.getMaximumWindowMetrics();
+        int nav = screen.getWindowInsets()
+                .getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars()).bottom;
+        int[] at = new int[2];
+        getLocationOnScreen(at);
+        // The keyboard is anchored at the bottom, so growing upwards does not change this value.
+        int overlap = at[1] + getHeight() - (screen.getBounds().bottom - nav);
+        return Math.max(0, Math.min(nav, overlap));
     }
 
     // ---- drawing
@@ -287,6 +326,7 @@ final class KeyboardView extends View {
         cancelTouch();
         removeCallbacks(clearDecoys);
         removeCallbacks(clearRejected);
+        removeCallbacks(updateNavInset);
         super.onDetachedFromWindow();
     }
 }
